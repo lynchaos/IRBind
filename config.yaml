@@ -1,0 +1,139 @@
+# Configuration file for IR agonist design platform
+
+# Paths
+paths:
+  data_dir: "./data"
+  structures_dir: "./data/structures"
+  output_dir: "./data/outputs"
+  models_dir: "./models"
+  proteinmpnn_weights: "./models/proteinmpnn/v_48_020.pt"
+
+# Insulin Receptor domain definitions
+# Based on real structure 4ZXB (3.3Å resolution IR ectodomain)
+ir_domains:
+  L1:
+    pdb_id: "4ZXB"
+    pdb_file: "L1_4ZXB.pdb"  # Extracted domain structure
+    chain: "E"
+    residue_range: [1, 150]
+    description: "L1 domain - primary insulin binding site"
+  
+  CR:
+    pdb_id: "4ZXB"
+    pdb_file: "CR_4ZXB.pdb"
+    chain: "E"
+    residue_range: [150, 310]
+    description: "Cysteine-rich region"
+  
+  FnIII-1:
+    pdb_id: "4ZXB"
+    pdb_file: "FnIII-1_4ZXB.pdb"
+    chain: "E"
+    residue_range: [470, 600]
+    description: "Fibronectin type-III domain 1"
+  
+  FnIII-2:
+    pdb_id: "4ZXB"
+    pdb_file: "FnIII-2_4ZXB.pdb"
+    chain: "E"
+    residue_range: [600, 750]
+    description: "Fibronectin type-III domain 2"
+
+# Disease mutations for testing rescue capability
+disease_mutations:
+  - name: "Leprechaunism_R735S"
+    domain: "FnIII-1"
+    mutation: "R735S"
+    description: "Severe insulin resistance"
+  
+  - name: "Type_A_IR_R252H"
+    domain: "L1"
+    mutation: "R252H"
+    description: "Type A insulin resistance"
+
+# Binder design parameters
+binder_design:
+  num_sequences: 100
+  temperature: 0.1
+  batch_size: 1
+  max_length: 200
+  min_length: 50
+  score_threshold: -10.0  # Energy threshold for filtering
+
+# Linker library
+linkers:
+  - name: "GS_short"
+    sequence: "GGS"
+    type: "flexible"
+    length: 3
+  
+  - name: "GS_medium"
+    sequence: "GGSGGSGGS"
+    type: "flexible"
+    length: 9
+  
+  - name: "GS_long"
+    sequence: "GGSGGSGGSGGSGGSGGS"
+    type: "flexible"
+    length: 18
+  
+  - name: "rigid_helix"
+    sequence: "EAAAKEAAAKA"
+    type: "rigid"
+    length: 11
+  
+  - name: "XTEN_short"
+    sequence: "SGSETPGTSESATPES"
+    type: "flexible"
+    length: 16
+
+# Fusion construct parameters
+fusion:
+  orientations: ["N-to-C", "C-to-N", "parallel", "antiparallel"]
+  linker_combinations: "all"  # or specify list
+
+# Signaling simulation parameters
+simulation:
+  timesteps: 1000
+  dt: 0.1  # minutes
+  duration: 100  # minutes
+  
+  # Kinetic parameters (example values - adjust based on literature)
+  k_on_insulin: 1e6  # M^-1 s^-1
+  k_off_insulin: 1e-3  # s^-1
+  k_autophosphorylation: 0.1  # s^-1
+  k_akt_activation: 0.05  # s^-1
+  k_mapk_activation: 0.03  # s^-1
+  k_internalization: 0.01  # s^-1
+  
+  # Cell models
+  cell_models:
+    normal:
+      akt_sensitivity: 1.0
+      mapk_sensitivity: 0.5
+      proliferation_threshold: 10.0
+    
+    cancer:
+      akt_sensitivity: 1.0
+      mapk_sensitivity: 2.0
+      proliferation_threshold: 5.0
+
+# Assessment thresholds
+assessment:
+  # Potency relative to native insulin
+  superagonist_threshold: 1.5  # >150% of insulin AUC
+  partial_agonist_threshold: 0.5  # <50% of insulin AUC
+  
+  # Safety thresholds
+  max_mapk_akt_ratio: 0.8  # MAPK/AKT activation ratio
+  max_proliferation_index: 1.2  # Relative to insulin
+  
+  # Mutant rescue
+  min_rescue_activity: 0.3  # At least 30% activity on mutant receptor
+
+# Visualization
+visualization:
+  dpi: 300
+  figure_format: "png"
+  color_scheme: "Set2"
+  plot_style: "seaborn-v0_8-darkgrid"

@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use IRBind in your research, please cite it as below."
+type: software
+title: "IRBind: Insulin Receptor Binder Design Platform"
+abstract: "A comprehensive computational platform for designing insulin receptor agonists and antagonists using AI-powered protein design, structural modeling, and signaling simulation."
+authors:
+  - family-names: "Yaylali"
+    given-names: "Kemal"
+    email: "kemal@cellcraft.com"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+repository-code: "https://github.com/lynchaos/IRBind"
+url: "https://github.com/lynchaos/IRBind"
+license: MIT
+keywords:
+  - protein design
+  - insulin receptor
+  - computational biology
+  - ProteinMPNN
+  - drug discovery
+  - bioinformatics
+  - structural biology
+  - signaling pathways
+version: 0.1.0
+date-released: 2025-01-01
+references:
+  - type: article
+    title: "ProteinMPNN"
+    authors:
+      - family-names: "Dauparas"
+        given-names: "J."
+    journal: "Science"
+    year: 2022
+    doi: "10.1126/science.add2187"
+  - type: article
+    title: "PySB: a framework for building and analyzing rule-based models"
+    authors:
+      - family-names: "Lopez"
+        given-names: "C. F."
+    journal: "Molecular Systems Biology"
+    year: 2013
+    doi: "10.1038/msb.2013.1"
